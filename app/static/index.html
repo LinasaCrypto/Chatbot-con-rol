@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chatbot con personalidad</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/estilos.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div class="contenedor">
+    <header class="cabecera">
+      <h1>Chatbot con personalidad</h1>
+      <p>Elige con quién hablar o inventa tu propio personaje.</p>
+    </header>
+    <p id="aviso" class="aviso" hidden>Modo demo: cada personaje responde siempre lo mismo. Agrega tu clave en <code>.env</code> para usar la IA real.</p>
+    <main class="columnas">
+      <section class="panel">
+        <div class="campo">
+          <label for="personaje">Personaje</label>
+          <select id="personaje"></select>
+          <p id="rol" class="suave nota"></p>
+        </div>
+        <form id="propio" hidden>
+          <div class="campo"><label for="p-nombre">Nombre</label><input id="p-nombre" name="nombre" minlength="2" maxlength="40" required placeholder="Luna"></div>
+          <div class="campo"><label for="p-rol">Rol</label><input id="p-rol" name="rol" minlength="2" maxlength="200" required placeholder="guía de montaña"></div>
+          <div class="campo"><label for="p-contexto">Situación del usuario</label><textarea id="p-contexto" name="contexto" rows="2" minlength="2" maxlength="1000" required placeholder="Prepara su primera caminata"></textarea></div>
+          <div class="campo"><label for="p-tarea">Qué debe hacer</label><textarea id="p-tarea" name="tarea" rows="2" minlength="2" maxlength="1000" required placeholder="Recomendar equipo y rutas según su experiencia"></textarea></div>
+          <div class="campo"><label for="p-personalidad">Personalidad</label><textarea id="p-personalidad" name="personalidad" rows="2" minlength="2" maxlength="1000" required placeholder="Tranquila, práctica y con humor"></textarea></div>
+        </form>
+        <button id="nuevo" class="secundario" type="button">Empezar de nuevo</button>
+        <details id="prompt">
+          <summary>Ver el prompt que recibe la IA</summary>
+          <div></div>
+        </details>
+      </section>
+      <section class="panel chat">
+        <div id="mensajes" tabindex="0" aria-live="polite" aria-label="Conversación"></div>
+        <p id="error" class="error" role="alert"></p>
+        <form id="formulario">
+          <textarea id="entrada" rows="2" maxlength="4000" placeholder="Escribe un mensaje" aria-label="Tu mensaje" required></textarea>
+          <button id="enviar">Enviar</button>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
